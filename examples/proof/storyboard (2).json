@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "slug": "nexora-studio",
+    "size": [1080, 1920],
+    "fps": 30,
+    "duration": 26.0,
+    "brief": "ريل لاستوديو نكسورا: أربع قدرات في ٢٦ ثانية، على نفس المحرك — بريف مختلف وصور مختلفة.",
+    "author": "Nexora",
+    "language": "ar"
+  },
+  "palette": {
+    "ink": "#0b0b0c",
+    "cream": "#f2e8d5",
+    "gold": "#c6a03a",
+    "gold_light": "#e6cb84"
+  },
+  "opening": {
+    "start": 0.0,
+    "end": 2.6,
+    "lines": ["المطعم اللي مش بيتصور.", "مش هيتاكل."],
+    "size": 76,
+    "rule_y": 900,
+    "text_y": 1010
+  },
+  "manifesto": {
+    "start": 2.6,
+    "end": 6.2,
+    "words": ["نقرأ", "نرسم", "ننفّذ"],
+    "ys": [640, 880, 1120],
+    "size": 210,
+    "line": "من أول فكرة لآخر تفصيلة",
+    "line_size": 52
+  },
+  "portrait": {
+    "start": 6.2,
+    "end": 9.0,
+    "image": "assets/founder.jpg",
+    "card": [760, 950],
+    "y": 720,
+    "name": "نكسورا",
+    "name_size": 104,
+    "name_y": 1390,
+    "role": "استوديو تصميم وتطوير",
+    "caps": "NEXORA STUDIO   /   DESIGN & BUILD"
+  },
+  "sections": [
+    {
+      "n": "01",
+      "ar": "المطاعم والكافيهات",
+      "en": "FOOD & BEVERAGE",
+      "ground": "dark",
+      "start": 9.0,
+      "end": 11.5,
+      "zoom": 1.28,
+      "shift": 120,
+      "elements": [
+        {"type": "browser", "image": "assets/fnb-dewan.jpg", "w": 740, "rot": -1.8, "x": 500, "y": 820},
+        {"type": "browser", "image": "assets/fnb-rollz.jpg", "w": 520, "rot": 3.2, "x": 640, "y": 1230}
+      ]
+    },
+    {
+      "n": "02",
+      "ar": "التجارة الإلكترونية",
+      "en": "E-COMMERCE",
+      "ground": "cream",
+      "start": 11.5,
+      "end": 14.0,
+      "zoom": 1.14,
+      "shift": 120,
+      "elements": [
+        {"type": "browser", "image": "assets/shop-she.jpg", "w": 700, "rot": 2.0, "x": 520, "y": 800},
+        {"type": "phone", "image": "assets/shop-she-live.jpg", "w": 280, "rot": -4.0, "x": 780, "y": 1200}
+      ]
+    },
+    {
+      "n": "03",
+      "ar": "الهويات البصرية",
+      "en": "VISUAL IDENTITY",
+      "ground": "dark",
+      "start": 14.0,
+      "end": 16.5,
+      "zoom": 1.20,
+      "shift": 120,
+      "elements": [
+        {"type": "sheet", "image": "assets/brand-mas-sheet.jpg", "h": 880, "rot": -2.4, "x": 430, "y": 900},
+        {"type": "sheet", "image": "assets/brand-aurora.jpg", "h": 620, "rot": 3.0, "x": 720, "y": 1250}
+      ]
+    },
+    {
+      "n": "04",
+      "ar": "المنصات والأنظمة",
+      "en": "PLATFORMS",
+      "ground": "cream",
+      "start": 16.5,
+      "end": 19.0,
+      "zoom": 1.16,
+      "shift": 120,
+      "elements": [
+        {"type": "browser", "image": "assets/plat-store.jpg", "w": 540, "rot": 2.4, "x": 560, "y": 760},
+        {"type": "browser", "image": "assets/plat-atlas.jpg", "w": 720, "rot": -1.8, "x": 420, "y": 1030}
+      ]
+    }
+  ],
+  "turn": {
+    "start": 19.0,
+    "end": 21.0,
+    "image": "assets/scene-cafe.jpg",
+    "zoom": 1.35,
+    "focus": [0.5, 0.45],
+    "lines": ["ده شغل نكسورا.", "مش موك أب."],
+    "ys": [1490, 1610],
+    "dot_y": 1410,
+    "size": 84
+  },
+  "card": {
+    "start": 21.0,
+    "end": 26.0,
+    "name": "نكسورا",
+    "name_size": 108,
+    "role": "تصميم وتطوير",
+    "lines": ["nexora-01-eg.github.io", "01000025168"],
+    "number_size": 46,
+    "numbers_y": 1060
+  },
+  "audio": {
+    "bpm": 100,
+    "drop": 6.2,
+    "chords": [["A2", "C3", "E3"], ["F2", "A2", "C3"], ["C3", "E3", "G3"], ["G2", "B2", "D3"]],
+    "bass": ["A1", "F1", "C2", "G1"]
+  }
+}
