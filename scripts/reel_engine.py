@@ -136,6 +136,7 @@ class Reel:
         self.gold_l = hexc(pal.get("gold_light", pal["gold"]))
         self._fonts = {}
         self._cache = {}
+        self._keylight = None
         self._build()
 
     # ---------------------------------------------------------------- type
@@ -207,6 +208,9 @@ class Reel:
             g = Image.fromarray(n, "L").convert("RGBA")
             g.putalpha(16)
             self.grain.append(g)
+        if self.sb.get("shots"):
+            self.stages, self.portrait_card, self.turn_img = [], None, None
+            return
         p = self.sb["portrait"]
         img = self.load(p["image"]).convert("RGB")
         self.portrait_card = shadowed(rounded(self._grade_portrait(img, p.get("card", [820, 1025])), 4),
@@ -476,10 +480,114 @@ class Reel:
             img.alpha_composite(Image.new("RGBA", (self.W, self.H), (0, 0, 0, int(255 * fo))))
         return img
 
+
+    # ---------------------------------------------------------------- held shots
+    def _shot_stage(self, shot):
+        key = ("shot", id(shot))
+        if key in self._cache:
+            return self._cache[key]
+        c = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0))
+        kind = shot.get("treatment", "sheet")
+        if kind == "full":
+            src = self.load(shot["image"])
+            if shot.get("grade") == "portrait":
+                src = self._grade_full(src)
+            f = shot.get("focus", [0.5, 0.5])
+            sc = max(self.W / src.width, self.H / src.height)
+            sw, shh = int(src.width * sc + .5), int(src.height * sc + .5)
+            src = src.resize((sw, shh), Image.LANCZOS)
+            x0 = int(min(max(f[0] * sw - self.W / 2, 0), sw - self.W))
+            y0 = int(min(max(f[1] * shh - self.H / 2, 0), shh - self.H))
+            im = src.crop((x0, y0, x0 + self.W, y0 + self.H)).convert("RGBA")
+            g = Image.new("L", (1, self.H))
+            for y in range(self.H):
+                tt = y / (self.H - 1)
+                g.putpixel((0, y), int(255 * min(1, max(0, (tt - 0.55) / 0.45) ** 1.7) * 0.42))
+            im = Image.composite(im, Image.new("RGBA", im.size, (5, 5, 6, 255)), g.resize((self.W, self.H)))
+            self._cache[key] = im
+            return im
+        el = {"type": kind, "image": shot["image"]}
+        for k in ("w", "h", "rot", "radius", "chrome", "bezel"):
+            if k in shot:
+                el[k] = shot[k]
+        if kind in ("sheet", "plain") and "h" not in el and "w" not in el:
+            el["h"] = int(shot.get("h", 1120))
+        if kind in ("browser", "phone", "frame") and "w" not in el:
+            el["w"] = int(shot.get("w", 820))
+        el["shadow"] = True
+        el["blur"] = int(shot.get("blur", 44))
+        el["shadow_opacity"] = int(shot.get("shadow_opacity", 170))
+        el["shadow_offset"] = (0, 26)
+        im = self._element(el)
+        # nothing may bleed off the frame: clamp to 86% of the width, keep aspect
+        mx = int(self.W * 0.86)
+        if im.width > mx:
+            im = im.resize((mx, int(im.height * mx / im.width)), Image.LANCZOS)
+        mh = int(self.H * 0.82)
+        if im.height > mh:
+            im = im.resize((int(im.width * mh / im.height), mh), Image.LANCZOS)
+        self.paste(c, im, (shot.get("x", self.W // 2), shot.get("y", 960)), "mm")
+        self._cache[key] = c
+        return c
+
+    def _grade_full(self, img):
+        # one lighting decision: lift the print, warm it a touch, vignette from the same key
+        a = np.asarray(img.convert("RGB")).astype(np.float32) / 255
+        a = np.clip((np.clip(a, 0, 1) ** 0.72) * 1.55, 0, 1)
+        a = a + np.array([0.030, 0.014, -0.012]) * a[..., 2:3]
+        out = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+        return Image.composite(out, Image.new("RGB", out.size, (10, 9, 8)),
+                               vignette_mask(out.width, out.height, 0.45, 0.48, 1.35, 0.5, 0.44).convert("L"))
+
+    def beat_shot(self, t, i, img):
+        shot = self.sb["shots"][i]
+        cream = shot.get("ground", "dark") == "cream"
+        img.alpha_composite(self.cream_bg if cream else self.bg)
+        # one lighting decision for the whole film: warm key from the top right, gold rim
+        if not cream:
+            if self._keylight is None:
+                yy, xx = np.mgrid[0:self.H, 0:self.W]
+                r = np.sqrt(((xx / self.W - 0.72) * 1.15) ** 2 + ((yy / self.H - 0.18) * 1.0) ** 2)
+                key = np.clip((1.0 - r) / 1.0, 0, 1) ** 2 * 34
+                glow = np.zeros((self.H, self.W, 4), dtype=np.uint8)
+                glow[..., 0], glow[..., 1], glow[..., 2] = self.gold[0], self.gold[1], self.gold[2]
+                glow[..., 3] = key.astype(np.uint8)
+                self._keylight = Image.fromarray(glow, "RGBA")
+            img.alpha_composite(self._keylight)
+        span = shot["end"] - shot["start"]
+        # a hold is a hold: the frame does not move. Only the entrance settles.
+        im = self._shot_stage(shot)
+        # entrance: a 0.35s settle from black, never a slide
+        a = prog(t, shot["start"], shot["start"] + min(0.35, span * 0.25))
+        self.paste(img, with_alpha(im, ease_out(a)), (0, 0), "lt")
+        if shot.get("text"):
+            tp = shot.get("text_pos", "bl")
+            alpha = prog(t, shot["start"] + span * 0.18, shot["start"] + span * 0.45)
+            if alpha > 0:
+                ti = self.text(shot["text"], "display", int(shot.get("text_size", 40)),
+                               self.ink if cream else self.cream)
+                pos = {"bl": (96, self.H - 150), "br": (self.W - 96, self.H - 150),
+                       "tl": (96, 150), "tr": (self.W - 96, 150)}[tp]
+                anchor = "lt" if tp[1] == "l" else "rt"
+                if tp[1] == "r":
+                    pos = (pos[0], pos[1] - ti.height)
+                self.paste(img, with_alpha(ti, alpha), pos, anchor)
+        return img
+
     # ---------------------------------------------------------------- frame
     def frame(self, t):
         img = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 255))
         sb = self.sb
+        if sb.get("shots"):
+            for i, shot in enumerate(sb["shots"]):
+                if shot["start"] <= t < shot["end"]:
+                    self.beat_shot(t, i, img)
+                    if shot.get("ground", "dark") != "cream":
+                        img.alpha_composite(self.grain[int(t * self.fps) % 8])
+                        img = Image.composite(img, Image.new("RGBA", (self.W, self.H), (0, 0, 0, 255)),
+                                              self.vig.convert("L"))
+                    return img.convert("RGB")
+            return img.convert("RGB")
         if t < sb["opening"]["end"]:
             self.beat_opening(t, img)
         elif t < sb["manifesto"]["end"]:

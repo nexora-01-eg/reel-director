@@ -87,7 +87,7 @@ def main():
             return
 
     audio = None
-    if not args.no_audio and not partial:
+    if not args.no_audio and not partial and sb.get("audio"):
         audio = os.path.join(tempfile.gettempdir(), "%s-audio.wav" % sb["meta"].get("slug", "reel"))
         spec = dict(sb["audio"])
         spec.setdefault("duration", dur)
