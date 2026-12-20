@@ -1,0 +1,22 @@
+{
+  "name": "reel-director-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion motion path for the reel-director skill. Same storyboard JSON as the Pillow/ffmpeg path.",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Reel out/still.png",
+    "render": "remotion render src/index.ts Reel out/reel.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
