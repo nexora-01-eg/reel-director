@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "slug": "mohamed-sadek-v2",
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration": 28.0,
+    "brief": "v2 على القواعد الأربعة: كل لقطة تقف ثانيتين على الأقل، مفيش شرح، مفيش كارت نهاية، ومفيش صوت خالص. الشغل بيتكلم.",
+    "author": "Mohamed Sadek",
+    "language": "ar",
+    "mode": "shots"
+  },
+  "palette": {
+    "ink": "#0b0b0c",
+    "cream": "#f2e8d5",
+    "gold": "#c6a03a",
+    "gold_light": "#e6cb84"
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "image": "assets/portrait-9x16.jpg",
+      "treatment": "sheet",
+      "ground": "dark",
+      "grade": "portrait",
+      "note": "يفتح على وشه، من غير ولا كلمة. اللقطة الوحيدة اللي فيها اسم، وبتيجي متأخرة.",
+      "w": 844,
+      "h": 1500
+    },
+    {
+      "start": 3.0,
+      "end": 8.0,
+      "image": "assets/work-aurixa.jpg",
+      "treatment": "sheet",
+      "h": 1240,
+      "x": 540,
+      "y": 940,
+      "ground": "dark",
+      "note": "الهوية كشيء مادي على أرضية غامقة، مش سكرين شوت."
+    },
+    {
+      "start": 8.0,
+      "end": 11.0,
+      "image": "assets/work-rollz.jpg",
+      "treatment": "browser",
+      "w": 880,
+      "x": 540,
+      "y": 940,
+      "ground": "dark",
+      "note": "الشغل الحقيقي، بنفس الإضاءة."
+    },
+    {
+      "start": 11.0,
+      "end": 13.0,
+      "image": "assets/work-rollz-menu.jpg",
+      "treatment": "phone",
+      "w": 430,
+      "x": 540,
+      "y": 940,
+      "ground": "dark",
+      "note": "التفصيلة: منيو المطعم على الموبايل."
+    },
+    {
+      "start": 13.0,
+      "end": 15.5,
+      "image": "assets/motion-02.png",
+      "treatment": "frame",
+      "w": 620,
+      "h": 1102,
+      "x": 540,
+      "y": 940,
+      "ground": "dark",
+      "note": "الموشن: إطار واحد بيقف، مش تلات إطارات بتترعش."
+    },
+    {
+      "start": 15.5,
+      "end": 18.0,
+      "image": "assets/work-atlas-admin.jpg",
+      "treatment": "browser",
+      "w": 900,
+      "x": 540,
+      "y": 940,
+      "ground": "dark",
+      "note": "المنصة."
+    },
+    {
+      "start": 18.0,
+      "end": 21.0,
+      "image": "assets/scene-cafe.jpg",
+      "treatment": "sheet",
+      "h": 1420,
+      "ground": "dark",
+      "note": "الصورة الحقيقية الوحيدة: مادة وإضاءة، مش تايب على أرضية."
+    },
+    {
+      "start": 21.0,
+      "end": 24.5,
+      "image": "assets/portrait-9x16.jpg",
+      "treatment": "sheet",
+      "ground": "dark",
+      "grade": "portrait",
+      "text": "محمد صادق",
+      "text_pos": "bl",
+      "text_size": 44,
+      "note": "يرجع للوش، والاسم مرة واحدة، صغير، في الكادر — مش كارت.",
+      "w": 844,
+      "h": 1500
+    },
+    {
+      "start": 24.5,
+      "end": 28.0,
+      "image": "assets/work-mas-logos.jpg",
+      "treatment": "sheet",
+      "w": 860,
+      "x": 540,
+      "y": 900,
+      "ground": "cream",
+      "note": "آخر لقطة بتقف لوحدها: الشغل، من غير أي حاجة فوقه. وبعدها سكوت."
+    }
+  ]
+}
