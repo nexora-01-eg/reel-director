@@ -25,6 +25,33 @@ decisions inside the storyboard, and the review of what comes out.
 
 ---
 
+## 0.5 · القواعد الأربعة · the four rules — these are the default, not an option
+
+A reel is not a thing that moves. It is a thing that **holds**. Every render this skill
+makes follows these four unless the brief says otherwise in writing:
+
+1. **تقف، وتخلص وهي واقفة.** A frame earns at least **two seconds**. The last shot holds
+   with **nothing on it** — no card, no logo, no contact block. If the film ends on a card,
+   the card is the loudest thing in it, and you spent the ending on furniture.
+2. **وري الفكرة، مش النتيجة.** Show the premise, never the conclusion. Delete the line that
+   explains what the viewer just saw. If a card says what the image already says, cut the
+   card. Numbered section headers and counters are explanation; the work argues for itself.
+3. **كل حاجة في الكادر اتعملت للقطعة دي.** One lighting decision and one material decision
+   govern every frame. Real material, not type cards pretending to be images. At least one
+   beat is full bleed with the work filling the screen.
+4. **يا إنسان بيتكلم، يا محدش.** One human voice with nothing under it, or no voice at all —
+   and if it is silent, it is **truly silent**: no bed, no beat track, no -15 dB wallpaper.
+   Never a voice reading a list of features.
+
+Two consequences that catch people:
+
+- **Vary the holds.** Equal beats are a metronome. The strongest piece gets five seconds, the
+  weakest gets two. A film with nine identical cuts has no emphasis and therefore no argument.
+- **Silence is a decision, not a missing file.** A silent film with a music bed under it is
+  the worst of both: it reads as a slideshow that could not commit.
+
+---
+
 ## 0 · قبل ما تبدأ · before you start
 
 Read in this order, and only what you need:
@@ -140,10 +167,37 @@ Rules when editing:
 
 ## 7 · اطبع · render
 
+Two paths read the **same** `storyboard.json`. Pick one; the film should be the same film.
+
+**Path A — Pillow + ffmpeg (default, no Node).** Deterministic, no browser, works anywhere.
+
 ```bash
 python3 -m pip install -r requirements.txt        # pillow, numpy
-python3 scripts/render_reel.py --storyboard examples/mohamed-sadek/storyboard.json --out out/reel.mp4
+python3 scripts/render_reel.py --storyboard examples/mohamed-sadek/storyboard-v2.json --out out/reel.mp4
 ```
+
+**Path B — Remotion (React, when Node 18+ is on the machine).** Real compositions: type
+reveals, transitions, the gold dot, counters, camera moves, all as React components driven by
+the storyboard's timings. Renders through headless Chrome, so **Arabic shapes correctly**.
+
+```bash
+cd remotion && npm install
+node scripts/prepare-assets.mjs ../examples/mohamed-sadek/storyboard-v2.json
+npx remotion render src/index.ts Reel out/reel.mp4 --props=storyboard.props.json --concurrency=1
+```
+
+**Where the Remotion path actually stands.** The compositions are written (`remotion/src/Reel.tsx`:
+opening, manifesto, portrait, section beats, counters, the turn, the card, grain, vignette, audio,
+all driven by the same storyboard timings) and shaping is proven: a still rendered through headless
+Chrome at frame 258 shows the Arabic joined correctly, so the one risk that mattered is cleared.
+The **full Remotion video render has not completed** on the machine this was built on (one core,
+`--concurrency=1`, slower than the Pillow path for a film that is mostly holds). So the Pillow path
+is the default and the Remotion path is the one you verify before you trust.
+
+Choose B when the piece needs motion that is actually animated (a counter counting, a camera
+move, a live type reveal) or when you want the storyboard editable in React. Choose A when
+there is no Node, when the machine has one core (Remotion wants `--concurrency=1` there and is
+still slower than A), or when the piece is holds and stills — which, under rule 1, most of it is.
 
 Options that matter:
 
@@ -174,13 +228,27 @@ Rendering is not delivery. Open the stills and look at them:
 
 Fix, re-render the affected range, look again. Report what you checked.
 
+Then **measure it instead of arguing about it**:
+
+```bash
+python3 scripts/check_holds.py examples/mohamed-sadek/storyboard-v2.json --video out/reel.mp4
+```
+
+It prints every frame's hold, the **longest hold**, how many **cuts are under two seconds**,
+whether the last frame is clean, and every Arabic string in the storyboard (flagging any that
+carries tracking — tracking breaks the joins and is the defect this skill has already shipped
+once). Exit code 1 means something to fix. Quote those numbers in the delivery: a render is
+judged, not defended.
+
 ---
 
 ## 9 · قواعد صارمة · hard rules
 
 - **No CTA.** No "اكتب كلمة", no follow prompt, no lead magnet, no "DM me". The reel ends
   quiet — that is the whole point. If a client asks for a CTA, put it in the caption, not the film.
-- **No voiceover, no avatar, no lip-sync.** This format is type + real work + sound.
+- **No voiceover, no avatar, no lip-sync.** One human voice or silence — never a machine
+  reading a feature list (rule 4).
+- **Never end on the contact card.** The numbers belong in the caption. Rule 1 owns the ending.
 - **Every image is the client's own work.** No stock, no other people's designs, no invented
   projects. If a piece is missing, say so and build around it — do not fabricate.
 - **Nothing sent anywhere** until the client has seen the render.
@@ -192,7 +260,7 @@ Fix, re-render the affected range, look again. Report what you checked.
 ## 10 · المخرجات · what you hand back
 
 ```
-out/reel.mp4       1080×1920, h264 + aac, ~30s
+out/reel.mp4       1080×1920, h264 (+ aac only if a human speaks), under 30s
 out/poster.jpg     the frame that sells it in a feed
 storyboard.json    the decisions, editable
 ```

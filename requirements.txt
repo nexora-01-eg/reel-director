@@ -1,2 +1,9 @@
 pillow>=10.1
 numpy>=1.24
+
+# --- path B (optional): Remotion, pinned. Node 18+ required. ---
+# package.json pins exactly these; do not float them.
+# remotion==4.0.550
+# @remotion/cli==4.0.550
+# react==19.1.0
+# react-dom==19.1.0
