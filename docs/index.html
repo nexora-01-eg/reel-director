@@ -128,6 +128,7 @@
   <section>
     <h2>قبل / بعد</h2>
     <p class="sub">نفس القطع اللي العميل بعتها. السكيل مش بتضيف شغل — بتقرر إزاي يبان.</p>
+    <p class="sub">ڤي ٢ اتبنى على أربع قواعد: كل كادر بيقف ثانيتين على الأقل والفيلم بيخلص وهو واقف على الشغل؛ مفيش عناوين مرقّمة ولا عدّادات ولا كارت تواصل؛ إضاءة واحدة وقرار مادة واحد في كل كادر؛ وسكوت حقيقي.</p>
     <div class="ba">
       <div>
         <div class="label">قبل — فولدر صور</div>
@@ -139,9 +140,9 @@
         </div>
       </div>
       <div>
-        <div class="label">بعد — ريل</div>
+        <div class="label">بعد — ڤي ٢ · ٢٨ ثانية · ٩ لقطات · صامت</div>
         <div class="after">
-          <video src="demo.mp4" poster="poster.jpg" muted loop playsinline preload="none" controls></video>
+          <video src="reel-v2.mp4" poster="reel-v2-poster.jpg" muted loop playsinline preload="none" controls></video>
         </div>
       </div>
     </div>
@@ -158,7 +159,8 @@
       <tr><td>references/palette.md</td><td>أسود وكريمي وجولد، النقطة الذهبية، وقانون التباين.</td></tr>
       <tr><td>references/storyboard-schema.md</td><td>عقد الـJSON بالحرف اللي المحرك بيقراه.</td></tr>
       <tr><td>brief-template.md</td><td>الورقة اللي العميل بيملاها في دقيقة.</td></tr>
-      <tr><td>scripts/</td><td>المحرك + الصوت + الـCLI + التحقق. Pillow و numpy و ffmpeg، وخلاص.</td></tr>
+      <tr><td>scripts/</td><td>المحرك + الصوت + الـCLI + التحقق + <code>check_holds.py</code>: بيقيس أطول وقفة، وكم قطعة تحت الثانيتين، وهل آخر كادر نضيف. Pillow و numpy و ffmpeg، وخلاص.</td></tr>
+      <tr><td>remotion/</td><td>مسار تاني (React) بيقرا نفس الستوري بورد. التشكيل العربي متأكد منه؛ الرندر الكامل لسه ما خلصش على الجهاز ده، فالمسار الافتراضي هو Pillow.</td></tr>
       <tr><td>examples/</td><td>ريلين: واحد لشخص وواحد لاستوديو — نفس المحرك، بريف مختلف.</td></tr>
     </table>
   </section>
@@ -170,12 +172,14 @@
 cd reel-director
 python3 -m pip install -r requirements.txt
 
-python3 scripts/validate.py examples/proof/storyboard.json
-python3 scripts/render_reel.py --storyboard examples/proof/storyboard.json \
-        --out out/reel.mp4 --poster 8.6</code></pre>
+python3 scripts/validate.py examples/mohamed-sadek/storyboard-v2.json
+python3 scripts/render_reel.py --storyboard examples/mohamed-sadek/storyboard-v2.json \
+        --out out/reel.mp4
+python3 scripts/check_holds.py examples/mohamed-sadek/storyboard-v2.json --video out/reel.mp4</code></pre>
     <p class="sub" style="margin-top:22px">
-      بيطلع <code>out/reel.mp4</code> — ١٠٨٠×١٩٢٠، ٣٠ إطار، صوت AAC — وبوستر.
-      ولو الأرقام مش مضبوطة، <code>validate.py</code> بيمسكها قبل ما تصرف رندر.
+      بيطلع <code>out/reel.mp4</code> — ١٠٨٠×١٩٢٠، ٣٠ إطار، من غير صوت لو محدش بيتكلم.
+      و<code>check_holds.py</code> بيقيس الرندر بدل ما تتخانق عليه: أطول وقفة، عدد القطع اللي
+      تحت الثانيتين، وآخر كادر. خروج بكود ١ يعني فيه حاجة تتصلح.
     </p>
   </section>
 
