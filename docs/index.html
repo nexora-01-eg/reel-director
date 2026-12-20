@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخرج الريل — سكيل تخرّج ريل من جملة</title>
+<meta name="description" content="سكيل للـ Claude Code و Codex و OpenCode: بريف بجملة وفولدر صور، ويطلع ريل ١٠٨٠×١٩٢٠ بإخراج واحد — أسود وكريمي وجولد، وينتهي من غير CTA.">
+<meta property="og:title" content="مخرج الريل — سكيل تخرّج ريل من جملة">
+<meta property="og:description" content="بريف بجملة + فولدر صور = ريل ١٠٨٠×١٩٢٠، ستوري بورد JSON، وبوستر. المحرك واحد، والقرارات هي الشغل.">
+<meta property="og:image" content="https://nexora-01-eg.github.io/reel-director/poster.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0c; --ink2:#111113; --cream:#f2e8d5; --cream-dim:rgba(242,232,213,.62);
+    --gold:#c6a03a; --gold-l:#e6cb84; --line:rgba(230,203,132,.22); --muted:#8d8779;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--cream);font-family:Cairo,system-ui,sans-serif}
+  body{-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .gold{color:var(--gold-l)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-inline-start:10px;box-shadow:0 0 12px rgba(198,160,58,.9)}
+
+  /* hero */
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+  h1{font-family:Almarai,sans-serif;font-weight:800;font-size:clamp(40px,7vw,82px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+  .lede{font-size:clamp(16px,2.2vw,21px);line-height:1.75;color:var(--cream-dim);max-width:620px;margin:0 0 30px}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+  @media(max-width:880px){.hero{grid-template-columns:1fr;gap:36px}}
+  .stage{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border:1px solid var(--line);background:#000;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(0,0,0,.5)}
+  .stage video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+  .stage .cap{position:absolute;inset-inline:0;bottom:-34px;text-align:center;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Almarai,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 34px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:800px){.grid3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);padding:22px 22px 24px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+  .card .n{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
+  .card h3{font-family:Almarai,sans-serif;font-weight:800;font-size:19px;margin:0 0 8px}
+  .card p{margin:0;color:var(--cream-dim);font-size:14.5px;line-height:1.7}
+
+  /* before / after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  @media(max-width:800px){.ba{grid-template-columns:1fr}}
+  .label{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .before{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .before img{width:100%;display:block;border:1px solid rgba(255,255,255,.08);opacity:.85;filter:saturate(.85)}
+  .after{width:100%;max-width:300px;aspect-ratio:9/16;border:1px solid var(--line);background:#000}
+  .after video{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* code */
+  pre{direction:ltr;text-align:left;background:var(--ink2);border:1px solid var(--line);padding:18px 20px;overflow:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;color:#e9dfc9;margin:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:var(--gold-l)}
+  pre code{color:inherit}
+  .cmd{margin-bottom:14px}
+
+  /* files */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--cream-dim);vertical-align:top}
+  td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold-l);white-space:nowrap;padding-inline-end:18px;width:1%}
+  footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px}
+  .links{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;color:var(--cream)}
+  .links a:hover{color:var(--gold-l);border-color:var(--gold)}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="hero">
+      <div>
+        <p class="kicker">SKILL · Claude Code / Codex / OpenCode</p>
+        <h1>مخرج الريل<span class="dot"></span></h1>
+        <p class="lede">
+          سكيل بتديها <b>بريف بجملة</b> وفولدر صور من شغل العميل، وتطلعلك <b>ريل ١٠٨٠×١٩٢٠</b>
+          بإخراج واحد: افتتاحية غامقة، مانيفستو على الكريمي، بورتريه، أربع أقسام مرقّمة، تحوّل، وكارت نهاية —
+          وينتهي من غير أي CTA. مش مونتاج. قرارات.
+        </p>
+        <div class="links">
+          <a href="https://github.com/nexora-01-eg/reel-director" target="_blank" rel="noopener">GitHub — الكود</a>
+          <a href="#run">شغّله في ٣ أوامر</a>
+          <a href="#inside">إيه اللي جواه</a>
+        </div>
+      </div>
+      <div>
+        <div class="stage">
+          <video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+        </div>
+        <div class="cap">الريل اللي السكيل طلعته · 30s · 1080×1920</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="how">
+    <h2>البريف بجملة واحدة</h2>
+    <p class="sub">الباقي بيتكتب في ستوري بورد JSON، والمحرك بيخرجه فيلم.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="n">01</div>
+        <h3>الزاوية</h3>
+        <p>السكيل بتختار زاوية واحدة من ثمانية — ملاحظة، نفي، سؤال، وعد، أرقام، اعتراف، مقارنة، اسم — وتكتب الجملة اللي الريل كله بيحامي عنها.</p>
+      </div>
+      <div class="card">
+        <div class="n">02</div>
+        <h3>الأفعال</h3>
+        <p>كل قرار كاميرا ليه فعل: قرّب، ابعد، انزل، اطلع، الف، اقطع، اقع، غطّي، انت، خاف، اسكت. مفيش لقطة من غير فعل مسمّى.</p>
+      </div>
+      <div class="card">
+        <div class="n">03</div>
+        <h3>القطع</h3>
+        <p>الريل بيتقطع على الـonsets: drop عند البورتريه، ووشّة + ضربة على كل قسم. الصورة والزمن حاجة واحدة، مش تراك محطوط تحت.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>قبل / بعد</h2>
+    <p class="sub">نفس القطع اللي العميل بعتها. السكيل مش بتضيف شغل — بتقرر إزاي يبان.</p>
+    <div class="ba">
+      <div>
+        <div class="label">قبل — فولدر صور</div>
+        <div class="before">
+          <img src="before/1.jpg" alt="شغل العميل — واجهة موقع">
+          <img src="before/2.jpg" alt="شغل العميل — هوية بصرية">
+          <img src="before/3.jpg" alt="شغل العميل — موشن">
+          <img src="before/4.jpg" alt="شغل العميل — تطبيق">
+        </div>
+      </div>
+      <div>
+        <div class="label">بعد — ريل</div>
+        <div class="after">
+          <video src="demo.mp4" poster="poster.jpg" muted loop playsinline preload="none" controls></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <h2>إيه اللي جوه الباكدج</h2>
+    <p class="sub">مش مستند بيتقري. ملفات بتتشغّل.</p>
+    <table>
+      <tr><td>SKILL.md</td><td>التعليمات اللي الـagent بيحمّلها: البريف، الزاوية، التقسيم، النوع، والمراجعة.</td></tr>
+      <tr><td>references/shot-grammar.md</td><td>قانون الإيقاع: خريطة النبض، قواعد القطع، الكثافة، واختبار الصامت.</td></tr>
+      <tr><td>references/camera-verbs.md</td><td>١٦ فعل كاميرا ومقابلهم في الستوري بورد.</td></tr>
+      <tr><td>references/arabic-typography.md</td><td>الخطوط اللي بتشتغل، ترتيب الكشف RTL، وقاعدة الأرقام.</td></tr>
+      <tr><td>references/palette.md</td><td>أسود وكريمي وجولد، النقطة الذهبية، وقانون التباين.</td></tr>
+      <tr><td>references/storyboard-schema.md</td><td>عقد الـJSON بالحرف اللي المحرك بيقراه.</td></tr>
+      <tr><td>brief-template.md</td><td>الورقة اللي العميل بيملاها في دقيقة.</td></tr>
+      <tr><td>scripts/</td><td>المحرك + الصوت + الـCLI + التحقق. Pillow و numpy و ffmpeg، وخلاص.</td></tr>
+      <tr><td>examples/</td><td>ريلين: واحد لشخص وواحد لاستوديو — نفس المحرك، بريف مختلف.</td></tr>
+    </table>
+  </section>
+
+  <section id="run">
+    <h2>شغّله</h2>
+    <p class="sub">من كلون نضيف، بصورك إنت.</p>
+    <pre class="cmd"><code>git clone https://github.com/nexora-01-eg/reel-director.git
+cd reel-director
+python3 -m pip install -r requirements.txt
+
+python3 scripts/validate.py examples/proof/storyboard.json
+python3 scripts/render_reel.py --storyboard examples/proof/storyboard.json \
+        --out out/reel.mp4 --poster 8.6</code></pre>
+    <p class="sub" style="margin-top:22px">
+      بيطلع <code>out/reel.mp4</code> — ١٠٨٠×١٩٢٠، ٣٠ إطار، صوت AAC — وبوستر.
+      ولو الأرقام مش مضبوطة، <code>validate.py</code> بيمسكها قبل ما تصرف رندر.
+    </p>
+  </section>
+
+  <section>
+    <h2>الإثبات</h2>
+    <p class="sub">نفس المحرك، بريف تاني تمامًا: استوديو بدل شخص، ٢٦ ثانية بدل ٣٠، كلام مختلف وقطع مختلفة.</p>
+    <div style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start">
+      <div class="after">
+        <video src="proof.mp4" poster="proof-poster.jpg" controls playsinline preload="none" muted loop></video>
+      </div>
+      <table>
+        <tr><td>البريف</td><td>«ريل لاستوديو: أربع قدرات في ٢٦ ثانية» — من غير ولا كلمة من الريل الأول.</td></tr>
+        <tr><td>الافتتاحية</td><td>«المطعم اللي مش بيتصور. مش هيتاكل.»</td></tr>
+        <tr><td>المانيفستو</td><td>نقرأ / نرسم / ننفّذ</td></tr>
+        <tr><td>الأقسام</td><td>مطاعم · تجارة إلكترونية · هويات · منصات</td></tr>
+        <tr><td>التحوّل</td><td>«ده شغل نكسورا. مش موك أب.» على صورة شغل حقيقية</td></tr>
+        <tr><td>الكارت</td><td>نكسورا — الموقع ورقم واحد</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://github.com/nexora-01-eg/reel-director" target="_blank" rel="noopener">github.com/nexora-01-eg/reel-director</a>
+      <a href="https://nexora-01-eg.github.io/reel.html">الريل الأصلي</a>
+      <a href="https://nexora-01-eg.github.io/work/">الأعمال</a>
+    </div>
+    <div>مخرج الريل — سكيل مفتوحة. الخطوط بترخيص SIL OFL، والصوت كله متولّد في وقت الرندر: مفيش سامبلز ولا تراخيص.</div>
+  </footer>
+
+</div>
+<div class="grain"></div>
+</body>
+</html>
