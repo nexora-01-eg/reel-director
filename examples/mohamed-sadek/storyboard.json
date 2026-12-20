@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "slug": "mohamed-sadek",
+    "size": [1080, 1920],
+    "fps": 30,
+    "duration": 30.0,
+    "brief": "ريل تعريفي لمصمم ويب وواجهات — يبيع الإخراج مش المونتاج، وينتهي من غير أي CTA.",
+    "author": "Mohamed Sadek",
+    "language": "ar"
+  },
+  "palette": {
+    "ink": "#0b0b0c",
+    "cream": "#f2e8d5",
+    "gold": "#c6a03a",
+    "gold_light": "#e6cb84"
+  },
+  "opening": {
+    "start": 0.0,
+    "end": 3.0,
+    "lines": ["الناس بتشوف الشكل.", "أنا بشوف اللي قبله."],
+    "size": 78
+  },
+  "manifesto": {
+    "start": 3.0,
+    "end": 7.0,
+    "words": ["أفكر", "أحلل", "أصمم"],
+    "ys": [600, 850, 1100],
+    "size": 225,
+    "line": "لأن كل تفصيلة تبدأ بسبب"
+  },
+  "portrait": {
+    "start": 7.0,
+    "end": 10.0,
+    "image": "assets/portrait.jpg",
+    "card": [820, 1025],
+    "y": 760,
+    "name": "محمد صادق",
+    "name_y": 1450,
+    "role": "مصمم ويب وواجهات",
+    "caps": "MOHAMED SADEK   /   WEB & UI DESIGNER"
+  },
+  "sections": [
+    {
+      "n": "01",
+      "ar": "الويب وواجهات المستخدم",
+      "en": "WEB & UI-UX",
+      "ground": "dark",
+      "start": 10.0,
+      "end": 13.0,
+      "zoom": 1.30,
+      "elements": [
+        {"type": "browser", "image": "assets/work-rollz.jpg", "w": 700, "rot": -2.2, "x": 500, "y": 800},
+        {"type": "phone", "image": "assets/work-rollz-menu.jpg", "w": 300, "rot": 4.5, "x": 830, "y": 1120}
+      ]
+    },
+    {
+      "n": "02",
+      "ar": "الهويات البصرية",
+      "en": "VISUAL IDENTITY",
+      "ground": "cream",
+      "start": 13.0,
+      "end": 16.0,
+      "zoom": 1.12,
+      "elements": [
+        {"type": "sheet", "image": "assets/work-aurixa.jpg", "h": 900, "rot": -3.0, "x": 450, "y": 930},
+        {"type": "sheet", "image": "assets/work-mas-logos.jpg", "h": 430, "rot": 2.5, "x": 690, "y": 1330}
+      ]
+    },
+    {
+      "n": "03",
+      "ar": "الفيديو والموشن",
+      "en": "MOTION & VIDEO",
+      "ground": "dark",
+      "start": 16.0,
+      "end": 19.0,
+      "zoom": 1.30,
+      "elements": [
+        {"type": "frame", "image": "assets/motion-01.png", "w": 300, "h": 533, "rot": -4.0, "x": 290, "y": 880},
+        {"type": "frame", "image": "assets/motion-03.png", "w": 300, "h": 533, "rot": 4.0, "x": 800, "y": 900},
+        {"type": "frame", "image": "assets/motion-02.png", "w": 320, "h": 568, "rot": 0.0, "x": 545, "y": 830}
+      ]
+    },
+    {
+      "n": "04",
+      "ar": "التطبيقات و SaaS",
+      "en": "APPS & SAAS",
+      "ground": "cream",
+      "start": 19.0,
+      "end": 22.0,
+      "zoom": 1.16,
+      "elements": [
+        {"type": "browser", "image": "assets/work-atlas-store.jpg", "w": 560, "rot": 2.6, "x": 545, "y": 720},
+        {"type": "browser", "image": "assets/work-atlas-admin.jpg", "w": 720, "rot": -1.6, "x": 425, "y": 1000}
+      ]
+    }
+  ],
+  "turn": {
+    "start": 22.0,
+    "end": 24.0,
+    "image": "assets/portrait.jpg",
+    "lines": ["ده مش شغل.", "ده طريقة بشوف بيها."],
+    "ys": [1500, 1620],
+    "dot_y": 1420
+  },
+  "card": {
+    "start": 24.0,
+    "end": 30.0,
+    "name": "محمد صادق",
+    "role": "مصمم ويب وواجهات",
+    "lines": ["01000025168", "01062264302"]
+  },
+  "audio": {
+    "bpm": 120,
+    "drop": 7.0,
+    "chords": [["D3", "F3", "A3"], ["Bb2", "D3", "F3"], ["F2", "A2", "C3"], ["C3", "E3", "G3"]],
+    "bass": ["D2", "Bb1", "F2", "C2"]
+  }
+}
